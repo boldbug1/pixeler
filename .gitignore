@@ -1,4 +1,4 @@
-# Personal inputs & test media (keep repo tool-only)
+# Personal inputs & test media (keep repo tool-only, except curated examples/)
 images/
 /*.png
 /*.jpg
@@ -6,7 +6,9 @@ images/
 /*.bmp
 /*.tga
 !assets/pixeler_logo.png
+!examples/
 *.gif
+!examples/**/*.gif
 *.mp4
 *.mov
 *.webm
