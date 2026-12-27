@@ -1,0 +1,43 @@
+# Personal inputs & test media (keep repo tool-only)
+images/
+/*.png
+/*.jpg
+/*.jpeg
+/*.bmp
+/*.tga
+!assets/pixeler_logo.png
+*.gif
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+
+# Generated outputs & exports
+output/
+*.html
+
+# Build artifacts & compiled binaries
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.res
+
+# Python / editor / OS cruft
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local scratch & logs
+*.log
+*.tmp

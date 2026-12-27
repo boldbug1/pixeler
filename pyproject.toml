@@ -1,0 +1,19 @@
+[metadata]
+name = pixeler
+version = 0.1.0
+description = CLI tool to downscale images and prune color bands for retro styling.
+
+[project]
+name = "pixeler"
+version = "0.1.0"
+description = "Downscale images and prune color bands for a retro style."
+requires-python = ">=3.8"
+dependencies = [
+    "Pillow>=9.0.0",
+]
+
+[project.scripts]
+pixeler = "pixeler:main"
+
+[tool.setuptools]
+packages = ["pixeler"]
