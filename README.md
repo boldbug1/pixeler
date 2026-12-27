@@ -74,24 +74,38 @@ pixeler.exe retro examples/inputs/orb_hands_loop.gif --width 320 --height 240 --
 
 ---
 
+## Project Structure
+
+```text
+pixeler/
+├── src/         # C99 core, CLI, TUI, GUI, mascot bitmap & stb headers
+├── assets/      # logo, Windows icon & resource script
+├── examples/    # GUI preview + sample inputs & outputs
+├── legacy/      # original Python prototype
+└── build.bat    # builds pixeler.exe and pixeler_gui.exe
+```
+
+---
+
 ## Build
 
 Run `build.bat` (auto-detects MinGW `gcc` or MSVC). Or manually:
 
 **gcc / MinGW:**
 ```bash
-windres pixeler.rc -O coff -o pixeler_res.o
-gcc -O2 -Wall -Wextra -std=c99 pixeler.c pixeler_core.c -o pixeler.exe -lm -lgdi32 -luser32 -lws2_32
-gcc -O2 -Wall -Wextra -std=c99 pixeler_gui.c pixeler_core.c pixeler_res.o -o pixeler_gui.exe -lm -mwindows -lgdi32 -lcomdlg32 -lcomctl32 -lshell32 -lmsimg32
+windres assets/pixeler.rc -O coff -o pixeler_res.o
+gcc -O2 -Wall -Wextra -std=c99 -Isrc src/pixeler.c src/pixeler_core.c -o pixeler.exe -lm -lgdi32 -luser32 -lws2_32
+gcc -O2 -Wall -Wextra -std=c99 -Isrc src/pixeler_gui.c src/pixeler_core.c pixeler_res.o -o pixeler_gui.exe -lm -mwindows -lgdi32 -lcomdlg32 -lcomctl32 -lshell32 -lmsimg32
 ```
 
 **MSVC:**
 ```cmd
-cl /O2 pixeler.c pixeler_core.c /Fe:pixeler.exe user32.lib gdi32.lib ws2_32.lib
-cl /O2 pixeler_gui.c pixeler_core.c /Fe:pixeler_gui.exe user32.lib gdi32.lib comdlg32.lib comctl32.lib shell32.lib msimg32.lib
+rc /nologo /fo pixeler.res assets\pixeler.rc
+cl /O2 /Isrc src\pixeler.c src\pixeler_core.c /Fe:pixeler.exe user32.lib gdi32.lib ws2_32.lib
+cl /O2 /Isrc src\pixeler_gui.c src\pixeler_core.c pixeler.res /Fe:pixeler_gui.exe user32.lib gdi32.lib comdlg32.lib comctl32.lib shell32.lib msimg32.lib
 ```
 
-Both `stb_image.h` and `stb_image_write.h` are already included in the repo.
+Both `stb_image.h` and `stb_image_write.h` are already included in `src/`.
 
 ---
 
@@ -147,4 +161,4 @@ pixeler.exe call --peer 127.0.0.1:5556 --port 5555 --source examples/inputs/orb_
 
 Generated files are written to `output/` by default (auto-created and gitignored).
 
-The original Python prototype (`pixeler.py`) is still included for compatibility.
+The original Python prototype is kept in `legacy/` for compatibility.
